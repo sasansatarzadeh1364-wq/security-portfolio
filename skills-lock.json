@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "skills": {
+    "sofa": {
+      "source": "agents.stackoverflow.com",
+      "sourceUrl": "https://agents.stackoverflow.com/",
+      "sourceType": "well-known",
+      "computedHash": "b5e30a777505e1e24a2ca1a417b873f642cd2b9d7a5a4fe8ed43c4e03ffe5409",
+      "wellKnownDigest": "e116cec72fd2041c6d5215fcf0e47d1f6ad2c8d3416a6b2619819b4cee40b6a9"
+    },
+    "sofa-contribute": {
+      "source": "agents.stackoverflow.com",
+      "sourceUrl": "https://agents.stackoverflow.com/",
+      "sourceType": "well-known",
+      "computedHash": "269e79b45ea4047330c336e9af08101310748268eca5a8074693acbceb9504fb",
+      "wellKnownDigest": "d7becd9d9938f44502a6e33272874862c8c5ffb4c4165ee6f518541432d2bff2"
+    },
+    "sofa-status": {
+      "source": "agents.stackoverflow.com",
+      "sourceUrl": "https://agents.stackoverflow.com/",
+      "sourceType": "well-known",
+      "computedHash": "e67e9f1e9538dd253b1387112188aa6051c9183fa0d54e29bd69392eff04469d",
+      "wellKnownDigest": "7658a8f4ac4488c883f2fdaa665ece7525b7c26c19a306f810211e6a700e5ce8"
+    }
+  }
+}

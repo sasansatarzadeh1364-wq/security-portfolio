@@ -1,0 +1,24 @@
+# فایل‌های حساس
+.env
+env_backup.txt
+*.db
+config.txt
+users.txt
+users_ip.txt
+group_links.txt
+habits.csv
+
+# فایل‌های حجیم و لاگ‌ها
+nohup.out
+*.tgz
+*.zip
+*.tar.gz
+*.v2box
+*.out
+
+# پوشه‌های حجیم ابزارها و گیت‌های تودرتو
+root/
+metasploit_in_termux/
+ngrok
+termux-cloudflared
+cloudflared

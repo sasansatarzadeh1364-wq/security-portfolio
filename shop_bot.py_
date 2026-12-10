@@ -3,7 +3,7 @@ from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton, ReplyKeybo
 import sqlite3
 
 # ⚠️ توکن ربات فروشگاهی رو اینجا بذار
-TOKEN = "9122793196:AAG5sQtTADGZ8w14bE9Fdrhofb2vGBV9tik"
+TOKEN = "9290165597:AAE59wuenUPjqOMRHgkSq0QceOXratrbmMU"
 bot = telebot.TeleBot(TOKEN)
 
 ADMIN_ID = 8933484035 # آیدی عددی خودت (ادمین)

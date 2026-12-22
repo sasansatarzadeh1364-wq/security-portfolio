@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎰 تخته نرد کازینویی</title>
+<style>
+  body { margin:0; background:radial-gradient(circle,#1a1a1a,#000); color:#fff; font-family:Tahoma; text-align:center; }
+  h1 { color:#FFD700; text-shadow:0 0 15px #FFD700; margin:10px; font-size:22px; }
+  #board { display:grid; grid-template-columns: repeat(12,1fr); gap:2px; margin:8px; background:#111; padding:8px; border-radius:12px; border:2px solid #FFD700; box-shadow:0 0 20px #FFD70055; }
+  .cell { background:#222; height:55px; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:center; border-radius:6px; }
+  .white { background:#fff; width:16px; height:16px; border-radius:50%; margin:1px; }
+  .black { background:#c0392b; width:16px; height:16px; border-radius:50%; margin:1px; }
+  .highlight { outline:2px solid #00d2ff; cursor:pointer; }
+  button { background:linear-gradient(45deg,#FFD700,#ff8c00); border:none; padding:12px 24px; border-radius:10px; color:#000; font-weight:bold; margin:5px; font-size:16px; }
+  #dice { font-size:26px; color:#00d2ff; margin:8px; }
+  #status { margin:8px; color:#4caf50; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>🎰 تخته نرد کازینویی 🎲</h1>
+<div id="status">نوبت تو 🔵</div>
+<div id="dice">🎲 - 🎲</div>
+<button onclick="rollDice()">انداختن تاس</button>
+<div id="board"></div>
+
+<script>
+let board = {24:2, 13:5, 8:3, 6:5, 1:-2, 12:-5, 17:-3, 19:-5};
+let turn = 1;
+let dice = [];
+let selected = null;
+
+function render() {
+  const b = document.getElementById('board'); b.innerHTML='';
+  for(let i=1;i<=24;i++){
+    const cell = document.createElement('div');
+    cell.className='cell';
+    const c = board[i] || 0;
+    let html='';
+    if(c>0){ for(let j=0;j<c;j++) html+='<div class="white"></div>'; }
+    if(c<0){ for(let j=0;j<-c;j++) html+='<div class="black"></div>'; }
+    cell.innerHTML=html;
+    if(selected===i) cell.classList.add('highlight');
+    cell.onclick = ()=> clickCell(i);
+    b.appendChild(cell);
+  }
+}
+
+function rollDice() {
+  if(turn !== 1) return setStatus('نوبت رباته!');
+  dice = [Math.ceil(Math.random()*6), Math.ceil(Math.random()*6)];
+  document.getElementById('dice').innerText = `🎲 ${dice[0]} - 🎲 ${dice[1]}`;
+  setStatus('یه مهره سفید رو انتخاب کن.');
+  selected=null; render();
+}
+
+function clickCell(i) {
+  if(turn !== 1 || dice.length===0) return;
+  const c = board[i] || 0;
+  if(selected === null) {
+    if(c > 0) { selected = i; setStatus(`مهره خونه ${i} انتخاب شد. حالا مقصد رو بزن.`); render(); }
+    return;
+  }
+  const d = Math.abs(selected - i);
+  if(!dice.includes(d)) return setStatus(`تاس با فاصله ${d} نمی‌خوره.`);
+  if(i >= selected) return setStatus('فقط به سمت خونه‌های پایین‌تر حرکت کن.');
+  const target = board[i] || 0;
+  if(target < -1) return setStatus('خونه مقصد بسته‌ست.');
+  board[selected] -= 1; if(board[selected]===0) delete board[selected];
+  board[i] = target + 1;
+  dice.splice(dice.indexOf(d),1);
+  selected = null; render();
+  if(dice.length===0){ setStatus('حرکت تمام شد. نوبت ربات...'); turn=-1; setTimeout(botTurn, 800); }
+  else setStatus('حرکت بعدی رو انجام بده.');
+}
+
+function botTurn() {
+  dice = [Math.ceil(Math.random()*6), Math.ceil(Math.random()*6)];
+  document.getElementById('dice').innerText = `🎲 ${dice[0]} - 🎲 ${dice[1]}`;
+  setTimeout(()=>{
+    for(const d of dice){
+      for(let i=1;i<=24;i++){
+        if((board[i]||0) < 0){
+          const dest = i + d;
+          if(dest<=24 && (board[dest]||0) >= -1){
+            board[i] += 1; if(board[i]===0) delete board[i];
+            board[dest] = (board[dest]||0) - 1;
+            break;
+          }
+        }
+      }
+    }
+    dice=[]; turn=1; setStatus('نوبت تو 🔵'); render();
+  }, 1000);
+}
+
+function setStatus(t){ document.getElementById('status').innerText=t; }
+render();
+</script>
+</body>
+</html>

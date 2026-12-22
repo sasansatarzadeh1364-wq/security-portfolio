@@ -45,4 +45,23 @@ jobs:
           tag="backgammon-apk-${GITHUB_RUN_NUMBER}"
           gh release create "$tag" android/app/build/outputs/apk/debug/app-debug.apk \
             --title "Backgammon Android $tag" \
-            --notes "Debug-signed Android APK for the online backgammon game."
+            --notes "Online backgammon APK build. Requires internet access."
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Publish APK to Telegram
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$TG_BOT_TOKEN" ] || [ -z "$TG_CHAT_ID" ]; then
+            echo "Telegram secrets are not configured yet; APK release was published on GitHub."
+            exit 0
+          fi
+          tag="backgammon-apk-${GITHUB_RUN_NUMBER}"
+          apk_url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag}/app-debug.apk"
+          curl --fail --silent --show-error \
+            -F "chat_id=${TG_CHAT_ID}" \
+            -F "document=@android/app/build/outputs/apk/debug/app-debug.apk" \
+            -F "caption=نسخه جدید تخته نرد آماده است.%0A${apk_url}" \
+            "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendDocument"
